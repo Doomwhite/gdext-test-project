@@ -1,0 +1,10 @@
+[package]
+name = "ui"
+version = "0.1.0" 
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+godot = { git = "https://github.com/godot-rust/gdext", rev = "69c346ef8acfeb10547896e97d3c229987db62c9" }
