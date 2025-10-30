@@ -1,4 +1,6 @@
-use godot::classes::{ISprite2D, Sprite2D};
+use std::os::windows::process;
+
+use godot::classes::{ISprite2D, ITextEdit, Sprite2D, TextEdit};
 use godot::prelude::*;
 
 struct MyExtension;
@@ -28,12 +30,25 @@ impl ISprite2D for Player {
     }
 
     fn physics_process(&mut self, delta: f64) {
-        // In GDScript, this would be: 
+        // In GDScript, this would be:
         // rotation += angular_speed * delta
-        
+
         let radians = (self.angular_speed * delta) as f32;
         self.base_mut().rotate(radians);
-        // The 'rotate' method requires a f32, 
+        // The 'rotate' method requires a f32,
         // therefore we convert 'self.angular_speed * delta' which is a f64 to a f32
+    }
+}
+
+#[derive(GodotClass)]
+#[class(init, base=TextEdit)]
+struct TextInput {
+    base: Base<TextEdit>,
+}
+
+#[godot_api]
+impl INode2D for TextInput {
+    fn ready(&mut self) {
+
     }
 }
